@@ -1,0 +1,223 @@
+@use "../variables";
+
+/********** GENERAL **********/
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: variables.$font-family-serif;
+  line-height: 1.6;
+  @include variables.text-color();
+  background-color: variables.$main-background-color;
+}
+
+
+
+/********** HEADER **********/
+
+header {
+  padding: 2rem 1rem;
+  @include variables.text-color(variables.$header-text-color);
+  text-align: center;
+  @include variables.banner(bottom, variables.$gradient-color-1, variables.$gradient-color-2, url("../images/wave.svg"));
+}
+
+.header__title {
+  margin: 0;
+  font-size: 4rem;
+  letter-spacing: .75rem;
+}
+
+.header__paragraph {
+  margin-block-start: .5rem;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+
+
+/********** NAVIGATION **********/
+
+nav {
+  background-color: variables.$gradient-color-2;
+
+  // Menú hamburguesa, en tamaño desktop no se muestra
+  .menu-toggle {
+    display: none;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: .5rem .5rem;
+    font-size: .9rem;
+    font-weight: bold;
+    color: variables.$header-text-color;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background-color: rgb(0 0 0 / .1);
+  }
+  
+  .hvr-underline-from-center::before {
+    background: variables.$gradient-color-1;
+  }
+
+}
+
+
+
+/********** MAIN **********/
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(variables.$min-column-size, 1fr));
+  gap: 2rem;
+  max-inline-size: variables.$max-main-width;
+  padding: 2rem;
+  margin: auto;
+}
+
+
+
+/********** TARJETAS **********/
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: variables.$card-background-color;
+  border: 2px solid variables.$card-border-color;
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgb(0 0 0 / .2);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+  box-shadow: 0 24px 48px rgb(0 0 0 / .4);
+  transform: translateY(-12px);
+}
+
+.card__image {
+  inline-size: 100%;
+  block-size: 200px;
+  object-fit: cover;
+}
+
+.card__content,
+.card__footer {
+  padding: 1.2rem;
+  margin: .8rem 0 0;
+}
+
+.card__footer {
+  margin-block-start: auto;
+}
+
+.card__link {
+  padding: .3rem;
+  font-size: .8rem;
+  font-weight: 900;
+  @include variables.text-color(variables.$card-link-color);
+  text-decoration: none;
+  border: 2px solid variables.$card-border-button-color;
+}
+
+.card__title {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin-block-start: 0;
+  font-size: 1.3rem;
+  @include variables.text-color(variables.$card-title-color);
+}
+
+
+
+/********** FOOTER **********/
+
+footer {
+  padding: 1rem;
+  @include variables.banner(top, variables.$gradient-color-1, variables.$gradient-color-2);
+}
+
+.footer__paragraph {
+  font-size: .9rem;
+  @include variables.text-color(variables.$footer-text-color);
+  text-align: center;
+}
+
+
+
+/********** RESPONSIVE **********/
+
+@media (max-width: 1300px) {
+
+  nav {
+    // Menú hamburguesa
+    .menu-toggle {
+      display: block;
+      padding: .5rem 1rem;
+      font-size: 1.5rem;
+      color: variables.$header-text-color;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    ul {
+      flex-direction: column;
+      align-items: center;
+      max-block-size: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: variables.$gradient-color-2;
+      transition: max-height .3s ease;
+    }
+
+    ul.active {
+      max-block-size: 500px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header__title {
+    font-size: 2.5rem;
+  }
+
+  .header__paragraph {
+    font-size: 1.5rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .card__content p {
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__title {
+    font-size: 2rem;
+  }
+
+  .header__paragraph {
+    font-size: 1rem;
+  }
+
+  .card__image {
+    /*height: auto;*/
+    block-size: auto;
+  }
+}
